@@ -5,64 +5,736 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apresiasi Operasional &amp; Parkir Kurir — Koneksi Parts</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    :root {
+      --royal-blue: #1E3A8A;
+      --royal-blue-mid: #1E40AF;
+      --royal-blue-light: #2563EB;
+      --royal-blue-soft: #EFF6FF;
+      --warm-yellow: #F59E0B;
+      --warm-yellow-hover: #D97706;
+      --warm-yellow-soft: #FEF3C7;
+      --warm-yellow-text: #92400E;
+      --bg-gray: #F3F4F6;
+      --card-white: #FFFFFF;
+      --text-main: #1F2937;
+      --text-dark: #111827;
+      --text-muted: #4B5563;
+      --text-subtle: #6B7280;
+      --border-gray: #E5E7EB;
     }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-gray);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 12px;
+      line-height: 1.55;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 24px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
     .animate-fade-in {
       animation: fadeIn 0.25s ease-out forwards;
     }
+
+    /* Main Container */
+    .main-card {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--card-white);
+      border-radius: 24px;
+      box-shadow: 0 20px 25px -5px rgba(23, 37, 84, 0.1), 0 8px 10px -6px rgba(23, 37, 84, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border-gray);
+    }
+
+    /* Header Section */
+    .hero-header {
+      background: linear-gradient(135deg, var(--royal-blue) 0%, var(--royal-blue-mid) 50%, var(--royal-blue-light) 100%);
+      color: #FFFFFF;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .decor-circle-tr {
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 128px;
+      height: 128px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+    }
+
+    .decor-circle-bl {
+      position: absolute;
+      bottom: -48px;
+      left: -32px;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      background: rgba(251, 191, 36, 0.12);
+      pointer-events: none;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FDE68A;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 9999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    @media (min-width: 480px) {
+      .hero-title {
+        font-size: 23px;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 12.8px;
+      color: #DBEAFE;
+      line-height: 1.6;
+      max-width: 390px;
+      margin: 0 auto 14px;
+    }
+
+    .nominal-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 7px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+    }
+
+    .nominal-label {
+      color: #DBEAFE;
+      font-weight: 500;
+    }
+
+    .nominal-value {
+      font-weight: 800;
+      color: #FDE68A;
+      letter-spacing: 0.3px;
+    }
+
+    /* Main Content Wrapper */
+    .content-body {
+      padding: 18px 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    @media (min-width: 480px) {
+      .content-body {
+        padding: 24px;
+        gap: 24px;
+      }
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: var(--bg-gray);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-gray);
+      margin-bottom: 14px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 8px 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-dark);
+    }
+
+    .tab-btn.active {
+      background-color: var(--royal-blue);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    /* QR Display Box */
+    .qr-display-box {
+      background-color: #FFFFFF;
+      border: 2px solid var(--border-gray);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      min-height: 285px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .qr-panel {
+      width: 100%;
+    }
+
+    .qr-canvas-frame {
+      display: inline-block;
+      padding: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-gray);
+      border-radius: 16px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      max-width: 100%;
+    }
+
+    .qr-only-canvas {
+      width: 220px;
+      height: 220px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+      image-rendering: pixelated;
+    }
+
+    .full-poster-canvas {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 1px solid var(--border-gray);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    }
+
+    .qr-caption {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    .qr-caption strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .qr-subcaption {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-top: 8px;
+    }
+
+    .status-note {
+      font-size: 11px;
+      color: var(--warm-yellow-text);
+      margin-top: 4px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    /* Info & Kode Card */
+    .code-card {
+      background-color: var(--bg-gray);
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--border-gray);
+      text-align: left;
+      font-size: 12.5px;
+    }
+
+    .code-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .code-row:first-child {
+      padding-top: 0;
+    }
+
+    .code-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .code-row-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .code-label {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin-bottom: 2px;
+    }
+
+    .code-val {
+      font-weight: 700;
+      color: var(--text-dark);
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      background-color: var(--royal-blue-soft);
+      color: var(--royal-blue);
+      border: 1px solid var(--royal-blue-light);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .copy-btn:hover, .copy-btn:active {
+      background-color: var(--royal-blue);
+      color: #FFFFFF;
+    }
+
+    /* Download Action Buttons */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 400px) {
+      .btn-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .btn-download-primary,
+    .btn-download-secondary {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn-download-primary {
+      background-color: var(--warm-yellow);
+      color: #030712;
+      border: none;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-download-primary:hover {
+      background-color: var(--warm-yellow-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-download-secondary {
+      background-color: var(--royal-blue-soft);
+      color: var(--royal-blue);
+      border: 1.5px solid rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-download-secondary:hover {
+      background-color: var(--royal-blue);
+      color: #FFFFFF;
+    }
+
+    .btn-download-primary:active,
+    .btn-download-secondary:active {
+      transform: scale(0.98);
+    }
+
+    .helper-text {
+      font-size: 11.8px;
+      color: var(--text-subtle);
+      text-align: center;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .helper-text strong {
+      color: var(--text-main);
+    }
+
+    /* Sections Divider & Headings */
+    .section-divider {
+      padding-top: 16px;
+      border-top: 1px solid var(--border-gray);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--royal-blue);
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #9CA3AF;
+    }
+
+    /* Educational Card */
+    .edu-card {
+      background-color: var(--bg-gray);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border-gray);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .edu-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .edu-item-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .edu-item-desc strong {
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .edu-hr {
+      border: none;
+      border-top: 1px solid var(--border-gray);
+    }
+
+    /* Seller Policy Sub-boxes */
+    .seller-policy-list {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .seller-policy-box {
+      background-color: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .seller-policy-label {
+      display: block;
+      font-size: 11.2px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .label-unpaid {
+      color: #B45309;
+    }
+
+    .label-partial {
+      color: var(--royal-blue);
+    }
+
+    .pill-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .info-pill {
+      background-color: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      color: var(--text-main);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+
+    .info-pill-soft {
+      background-color: var(--bg-gray);
+      border: 1px solid #D1D5DB;
+      color: var(--text-main);
+      font-size: 11.2px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .pill-price {
+      color: var(--royal-blue-light);
+      font-weight: 700;
+    }
+
+    /* Warm Appreciation Box */
+    .warm-note {
+      background-color: var(--warm-yellow-soft);
+      border-left: 4px solid var(--warm-yellow);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+
+    .warm-note-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warm-yellow-text);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .warm-note-text {
+      font-size: 12.3px;
+      color: #78350F;
+      line-height: 1.55;
+    }
+
+    .warm-note-text strong {
+      font-weight: 700;
+      color: var(--warm-yellow-text);
+    }
+
+    /* Contact Buttons */
+    .contact-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 11px 14px;
+      background-color: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .contact-email {
+      color: var(--royal-blue);
+    }
+
+    .contact-email:hover {
+      background-color: var(--royal-blue-soft);
+      border-color: var(--royal-blue-light);
+    }
+
+    .contact-ig {
+      color: var(--text-main);
+    }
+
+    .contact-ig:hover {
+      background-color: #FFFBEB;
+      border-color: var(--warm-yellow);
+      color: var(--warm-yellow-text);
+    }
+
+    .contact-note {
+      font-size: 11.2px;
+      color: var(--text-subtle);
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: #F9FAFB;
+      border-top: 1px solid var(--border-gray);
+      padding: 16px 20px;
+      font-size: 11.2px;
+      color: var(--text-subtle);
+      line-height: 1.55;
+    }
+
+    .footer-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #065F46;
+      margin-bottom: 4px;
+    }
+
+    .site-footer strong {
+      color: #374151;
+    }
+
+    /* Toast Notification */
+    .toast-msg {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #111827;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 9999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 50;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+    }
+
+    .icon-sm {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
   </style>
 </head>
-<body class="bg-[#F3F4F6] text-gray-800 antialiased min-h-screen flex justify-center items-start p-3 sm:p-6">
+<body>
 
   <!-- Main Card Container -->
-  <main class="w-full max-w-[480px] bg-white rounded-3xl shadow-xl shadow-blue-950/10 overflow-hidden border border-gray-200">
+  <main class="main-card">
     
     <!-- 1. Direct Header Section -->
-    <header class="bg-gradient-to-br from-[#1E3A8A] via-[#1E40AF] to-[#2563EB] text-white px-6 pt-6 pb-6 text-center relative overflow-hidden">
-      <!-- Subtle decorative circles -->
-      <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
-      <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-amber-400/10 pointer-events-none"></div>
+    <header class="hero-header">
+      <div class="decor-circle-tr"></div>
+      <div class="decor-circle-bl"></div>
 
-      <div class="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 text-amber-200 text-[11.5px] font-semibold px-3.5 py-1 rounded-full mb-3 tracking-wide">
+      <div class="top-pill">
         <span>🅿️ Dukungan Operasional Kurir • 100% Sukarela</span>
       </div>
-      <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug mb-2">
+      <h1 class="hero-title">
         Apresiasi Sukarela Biaya Parkir Kurir
       </h1>
-      <p class="text-xs sm:text-[13px] text-blue-100 leading-relaxed max-w-sm mx-auto mb-3.5">
+      <p class="hero-subtitle">
         Terima kasih untuk Anda pelanggan budiman yang begitu pengertian dan menghargai proses di lapangan. Jika berkenan berbagi pengganti biaya parkir saat pengambilan pesanan, dukungan tulus Anda sangat berarti bagi kami.
       </p>
 
       <!-- Target Nominal Pill directly in Header -->
-      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 rounded-xl text-xs">
-        <span class="text-blue-100 font-medium">Kisaran Sukarela:</span>
-        <span class="font-extrabold text-[#FDE68A] tracking-wide">Rp1.000 – Rp3.000</span>
+      <div class="nominal-pill">
+        <span class="nominal-label">Kisaran Sukarela:</span>
+        <span class="nominal-value">Rp1.000 – Rp3.000</span>
       </div>
     </header>
 
     <!-- Main Content Body -->
-    <div class="p-5 sm:p-6 space-y-6">
+    <div class="content-body">
 
       <!-- 2. Interactive 3-Tab QRIS Section -->
       <section aria-label="Pembayaran QRIS Sukarela">
-        <div class="grid grid-cols-3 bg-[#F3F4F6] p-1 rounded-xl border border-gray-200 mb-3.5" role="tablist">
+        <div class="tab-bar" role="tablist">
           <button
             type="button"
             role="tab"
             aria-selected="true"
             id="btn-tab-qr"
             onclick="switchTab('tab-qr')"
-            class="tab-btn py-2 px-2 text-xs font-bold rounded-lg transition-all duration-200 bg-[#1E3A8A] text-white shadow-sm cursor-pointer">
+            class="tab-btn active">
             QR Saja
           </button>
           <button
@@ -71,7 +743,7 @@
             aria-selected="false"
             id="btn-tab-full"
             onclick="switchTab('tab-full')"
-            class="tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all duration-200 text-gray-600 hover:text-gray-900 cursor-pointer">
+            class="tab-btn">
             Versi Penuh
           </button>
           <button
@@ -80,64 +752,62 @@
             aria-selected="false"
             id="btn-tab-code"
             onclick="switchTab('tab-code')"
-            class="tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all duration-200 text-gray-600 hover:text-gray-900 cursor-pointer">
+            class="tab-btn">
             Info &amp; Kode
           </button>
         </div>
 
         <!-- QR Display Box -->
-        <div class="bg-white border-2 border-gray-200 rounded-2xl p-4 text-center min-h-[295px] flex flex-col items-center justify-center relative mb-3.5">
+        <div class="qr-display-box">
           
-          <!-- Hidden image loader for production qris.png auto-crop -->
+          <!-- Hidden image loader for production qris.png auto-reconstruct -->
           <img id="externalQrisImg" src="qris.png" alt="QRIS Koneksi Parts - Distributor" class="hidden" onload="handleExternalQrisLoad()" onerror="handleExternalQrisFallback()" />
 
           <!-- TAB 1: QR Saja -->
-          <div id="tab-qr" class="qr-panel w-full animate-fade-in">
-            <div class="inline-block p-2.5 bg-white border border-gray-200 rounded-2xl shadow-xs">
-              <canvas id="qrOnlyCanvas" width="600" height="600" style="image-rendering: pixelated;" class="w-[225px] h-[225px] mx-auto block rounded-lg"></canvas>
+          <div id="tab-qr" class="qr-panel animate-fade-in">
+            <div class="qr-canvas-frame">
+              <canvas id="qrOnlyCanvas" width="600" height="600" class="qr-only-canvas"></canvas>
             </div>
-            <p class="text-[11.5px] font-medium text-gray-600 mt-3">
-              Fokus kode QR siap pindai (<span class="font-bold text-gray-800">KONEKSI PARTS - DISTRIBUTOR</span>)
+            <p class="qr-caption">
+              Fokus kode QR siap pindai (<strong>KONEKSI PARTS - DISTRIBUTOR</strong>)
             </p>
-            <p id="cropStatusNote" class="text-[10.5px] text-amber-700 mt-1">
-              *Pastikan file <span class="font-mono font-semibold">qris.png</span> berada di folder yang sama di GitHub
-            </p>
+            <!-- *Pastikan file qris.png berada di folder yang sama di GitHub -->
           </div>
 
           <!-- TAB 2: Versi Penuh -->
-          <div id="tab-full" class="qr-panel hidden w-full animate-fade-in">
-            <canvas id="fullPosterCanvas" width="600" height="840" class="w-full max-w-[285px] h-auto mx-auto block rounded-xl border border-gray-200 shadow-sm"></canvas>
-            <p class="text-[11px] text-gray-500 mt-2.5">
+          <div id="tab-full" class="qr-panel hidden animate-fade-in">
+            <canvas id="fullPosterCanvas" width="600" height="840" class="full-poster-canvas"></canvas>
+            <p class="qr-subcaption">
               Tampilan standar nasional QRIS resmi merchant
             </p>
           </div>
 
           <!-- TAB 3: Info & Kode -->
-          <div id="tab-code" class="qr-panel hidden w-full text-left animate-fade-in">
-            <div class="bg-[#F3F4F6] rounded-xl p-3.5 border border-gray-200 divide-y divide-gray-200 text-xs">
-              <div class="py-2.5 first:pt-0">
-                <div class="text-[11px] text-gray-500 mb-0.5">Nama Merchant QRIS</div>
-                <div class="font-bold text-gray-900 tracking-wide">KONEKSI PARTS - DISTRIBUTOR</div>
+          <div id="tab-code" class="qr-panel hidden animate-fade-in">
+            <div class="code-card">
+              <div class="code-row">
+                <div class="code-label">Nama Merchant QRIS</div>
+                <div class="code-val">KONEKSI PARTS - DISTRIBUTOR</div>
               </div>
-              <div class="py-2.5 flex items-center justify-between gap-2">
+              <div class="code-row code-row-flex">
                 <div>
-                  <div class="text-[11px] text-gray-500 mb-0.5">NMID</div>
-                  <div class="font-mono font-bold text-gray-900 text-[13px]" id="nmidValue">ID1026660372974</div>
+                  <div class="code-label">NMID</div>
+                  <div class="code-val mono" id="nmidValue">ID1026660372974</div>
                 </div>
                 <button
                   type="button"
                   onclick="copyText('ID1026660372974')"
-                  class="bg-[#EFF6FF] hover:bg-[#1E3A8A] text-[#1E3A8A] hover:text-white border border-[#2563EB] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer shrink-0">
+                  class="copy-btn">
                   Salin
                 </button>
               </div>
-              <div class="py-2.5">
-                <div class="text-[11px] text-gray-500 mb-0.5">Kode Terminal / Dicetak Oleh</div>
-                <div class="font-mono font-bold text-gray-900">A01 / 93600918</div>
+              <div class="code-row">
+                <div class="code-label">Kode Terminal / Dicetak Oleh</div>
+                <div class="code-val mono">A01 / 93600918</div>
               </div>
-              <div class="py-2.5 last:pb-0">
-                <div class="text-[11px] text-gray-500 mb-0.5">Dukungan Aplikasi Pembayaran</div>
-                <div class="font-semibold text-gray-800 leading-relaxed">
+              <div class="code-row">
+                <div class="code-label">Dukungan Aplikasi Pembayaran</div>
+                <div class="code-val" style="font-weight: 600;">
                   GoPay, OVO, DANA, ShopeePay, LinkAja, BCA, Mandiri, BRI, BNI &amp; Seluruh Aplikasi Berlogo QRIS
                 </div>
               </div>
@@ -146,101 +816,117 @@
 
         </div>
 
-        <!-- Dual Download CTA Buttons (Responsive 2-column on sm+, stacked on xs) -->
+        <!-- Dual Download CTA Buttons -->
         <div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <!-- Primary Button: Download QR Saja -->
+          <div class="btn-grid">
             <button
               type="button"
               onclick="downloadQrOnly()"
-              class="w-full bg-[#F59E0B] hover:bg-amber-600 active:scale-[0.99] text-gray-950 hover:text-white font-bold text-xs sm:text-[13px] py-3.5 px-4 rounded-2xl shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 transition-all duration-150 cursor-pointer">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              class="btn-download-primary">
+              <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
               </svg>
               <span>Unduh QR Saja</span>
             </button>
 
-            <!-- Secondary Button: Download Versi Penuh -->
             <button
               type="button"
               onclick="downloadFullQr()"
-              class="w-full bg-[#EFF6FF] hover:bg-[#1E3A8A] active:scale-[0.99] text-[#1E3A8A] hover:text-white border border-[#2563EB]/40 font-bold text-xs sm:text-[13px] py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all duration-150 cursor-pointer">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              class="btn-download-secondary">
+              <svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
               </svg>
               <span>Unduh Versi Penuh</span>
             </button>
           </div>
 
-          <p class="text-[11.5px] text-gray-500 text-center mt-2.5 leading-relaxed">
-            Cara cepat: Klik <strong class="text-gray-700">Unduh QR Saja</strong> &rarr; Buka E-Wallet/M-Banking &rarr; Pilih <strong class="text-gray-700">Scan QR</strong> &rarr; Ambil gambar dari <strong class="text-gray-700">Galeri</strong>.
+          <p class="helper-text">
+            Cara cepat: Klik <strong>Unduh QR Saja</strong> &rarr; Buka E-Wallet/M-Banking &rarr; Pilih <strong>Scan QR</strong> &rarr; Ambil gambar dari <strong>Galeri</strong>.
           </p>
         </div>
       </section>
 
       <!-- 3. Educational & Transparency Section -->
-      <section aria-label="Informasi Lapangan & Alasan Biaya Parkir" class="space-y-4 pt-2 border-t border-gray-200/80">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1E3A8A]">
+      <section aria-label="Informasi Lapangan & Alasan Biaya Parkir" class="section-divider">
+        <div class="section-header">
+          <h2 class="section-title">
             ℹ️ Informasi Lapangan &amp; Alasan Biaya Parkir
           </h2>
-          <span class="text-[11px] font-semibold text-gray-400">Edukasi Layanan</span>
+          <span class="section-tag">Edukasi Layanan</span>
         </div>
 
         <!-- Detailed Field Reasons Card -->
-        <div class="bg-[#F3F4F6] rounded-2xl p-4 border border-gray-200/80 space-y-3.5">
+        <div class="edu-card">
           <!-- Reason A: Security of Other Customers' Packages -->
           <div>
-            <h3 class="text-xs sm:text-[13.5px] font-bold text-[#1E3A8A] mb-1 flex items-center gap-1.5">
+            <h3 class="edu-item-title">
               <span>🛡️ Keamanan Paket Pelanggan Lain</span>
             </h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
-              Kendaraan harus masuk ke area parkir yang terawasi karena di dalam tas pengiriman terdapat <strong class="text-gray-800 font-semibold">banyak paket milik pelanggan lainnya</strong> yang wajib dijaga agar tetap aman dari risiko kehilangan saat kurir mengambil pesanan.
+            <p class="edu-item-desc">
+              Kendaraan harus masuk ke area parkir yang terawasi karena di dalam tas pengiriman terdapat <strong>banyak paket milik pelanggan lainnya</strong> yang wajib dijaga agar tetap aman dari risiko kehilangan saat kurir mengambil pesanan.
             </p>
           </div>
 
-          <hr class="border-gray-200" />
+          <hr class="edu-hr" />
 
           <!-- Reason B: Mall / Enclosed Commercial Areas -->
           <div>
-            <h3 class="text-xs sm:text-[13.5px] font-bold text-[#1E3A8A] mb-1 flex items-center gap-1.5">
+            <h3 class="edu-item-title">
               <span>🏬 Lokasi Toko di Dalam Mall / Pertokoan Tertutup</span>
             </h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
+            <p class="edu-item-desc">
               Banyak merchant berlokasi di dalam pusat perbelanjaan atau kawasan ruko tertutup yang mewajibkan kendaraan melewati gerbang parkir (baik parkir resmi maupun retribusi parkir setempat/tidak resmi).
             </p>
           </div>
 
-          <hr class="border-gray-200" />
+          <hr class="edu-hr" />
 
-          <!-- Reason C: Not Covered by Seller -->
+          <!-- Reason C: Seller Parking Policy Examples -->
           <div>
-            <h3 class="text-xs sm:text-[13.5px] font-bold text-[#1E3A8A] mb-1 flex items-center gap-1.5">
-              <span>🧾 Biaya Parkir Tidak Ditanggung Seller</span>
+            <h3 class="edu-item-title">
+              <span>🧾 Kebijakan Biaya Parkir di Sisi Seller</span>
             </h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
-              Sebagian besar seller tidak menanggung atau membebankan biaya parkir pada harga produk maupun ongkir aplikasi, sehingga biaya parkir di titik pengambilan murni ditanggung mandiri oleh kurir di lapangan.
+            <p class="edu-item-desc">
+              Tidak semua merchant menanggung biaya parkir kurir pada harga produk maupun ongkir aplikasi, sehingga selisih atau seluruh biaya parkir di titik pengambilan ditanggung mandiri oleh kurir:
             </p>
+
+            <div class="seller-policy-list">
+              <div class="seller-policy-box">
+                <span class="seller-policy-label label-unpaid">• Contoh seller yang tidak menanggung parkir sepenuhnya (dibebankan ke pelanggan):</span>
+                <div class="pill-wrap">
+                  <span class="info-pill-soft">JETE Indonesia</span>
+                  <span class="info-pill-soft">Hero Supermarket</span>
+                  <span class="info-pill-soft">Sandisk Authorized Store</span>
+                </div>
+              </div>
+
+              <div class="seller-policy-box">
+                <span class="seller-policy-label label-partial">• Contoh seller yang menanggung biaya parkir sebagian saja:</span>
+                <div class="pill-wrap">
+                  <span class="info-pill-soft">Solaria</span>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <hr class="border-gray-200" />
+          <hr class="edu-hr" />
 
           <!-- Paid Parking Locations Pills -->
           <div>
-            <h3 class="text-xs sm:text-[13.5px] font-bold text-[#1E3A8A] mb-1 flex items-center gap-1.5">
+            <h3 class="edu-item-title">
               <span>📍 Contoh Area Parkir Berbayar</span>
             </h3>
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              <span class="bg-white border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs">
-                Kings Mall <span class="text-[#2563EB] font-bold">(Rp2.000)</span>
+            <div class="pill-wrap">
+              <span class="info-pill">
+                Kings Mall <span class="pill-price">(Rp2.000)</span>
               </span>
-              <span class="bg-white border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs">
-                Paskal Hyper Square <span class="text-[#2563EB] font-bold">(Rp3.000)</span>
+              <span class="info-pill">
+                Paskal Hyper Square <span class="pill-price">(Rp3.000)</span>
               </span>
-              <span class="bg-white border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs">
+              <span class="info-pill">
                 Pasar Cikapundung
               </span>
-              <span class="bg-white border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs">
+              <span class="info-pill">
                 Area Mall / Ruko Lainnya
               </span>
             </div>
@@ -248,43 +934,41 @@
         </div>
 
         <!-- Warm Non-Coercive Customer Praise Note -->
-        <div class="bg-[#FEF3C7] border-l-4 border-[#F59E0B] rounded-2xl p-3.5">
-          <h3 class="text-xs sm:text-[13px] font-bold text-[#92400E] mb-1 flex items-center gap-1.5">
+        <div class="warm-note">
+          <h3 class="warm-note-title">
             <span>💛 Apresiasi Tanpa Paksaan</span>
           </h3>
-          <p class="text-xs text-amber-950/90 leading-relaxed">
-            Halaman ini dibuat semata-mata sebagai sarana bagi pelanggan yang tulus ingin membantu meringankan biaya parkir. <strong class="font-bold text-[#92400E]">Tidak ada kewajiban sama sekali</strong>—senyum, doa, dan rating bintang 5 dari pelanggan sebaik Anda sudah menjadi kebahagiaan besar bagi kami.
+          <p class="warm-note-text">
+            Halaman ini dibuat semata-mata sebagai sarana bagi pelanggan yang tulus ingin membantu meringankan biaya parkir. <strong>Tidak ada kewajiban sama sekali</strong>—senyum, doa, dan rating bintang 5 dari pelanggan sebaik Anda sudah menjadi kebahagiaan besar bagi kami.
           </p>
         </div>
       </section>
 
       <!-- 4. Safe Contact Driver Section (Email & Instagram only) -->
-      <section aria-label="Kontak Driver" class="pt-2 border-t border-gray-200/80 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1E3A8A]">
+      <section aria-label="Kontak Driver" class="section-divider">
+        <div class="section-header">
+          <h2 class="section-title">
             💬 Hubungi Mitra Driver
           </h2>
-          <span class="text-[11px] font-semibold text-gray-400">Saluran Aman</span>
+          <span class="section-tag">Saluran Aman</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- Email Button -->
+        <div class="btn-grid">
           <a
             href="mailto:panjimhs@gmail.com?subject=Apresiasi%20%2F%20Info%20Pengiriman%20Kurir"
-            class="w-full bg-white hover:bg-[#EFF6FF] active:scale-[0.99] text-[#1E3A8A] border border-gray-300 hover:border-[#2563EB] font-semibold text-xs py-3 px-3.5 rounded-2xl shadow-2xs flex items-center justify-center gap-2 transition-all duration-150">
-            <svg class="w-4 h-4 text-[#2563EB] shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            class="contact-btn contact-email">
+            <svg class="icon-sm" style="color: #2563EB;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
             </svg>
             <span>Hubungi Driver via Email</span>
           </a>
 
-          <!-- Instagram Button -->
           <a
             href="https://www.instagram.com/panji.mahesya"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full bg-white hover:bg-amber-50/70 active:scale-[0.99] text-gray-800 hover:text-[#92400E] border border-gray-300 hover:border-[#F59E0B] font-semibold text-xs py-3 px-3.5 rounded-2xl shadow-2xs flex items-center justify-center gap-2 transition-all duration-150">
-            <svg class="w-4 h-4 text-pink-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            class="contact-btn contact-ig">
+            <svg class="icon-sm" style="color: #DB2777;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
               <rect width="18" height="18" x="3" y="3" rx="5" ry="5" />
               <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
               <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
@@ -293,7 +977,7 @@
           </a>
         </div>
 
-        <p class="text-[11px] text-gray-500 text-center leading-relaxed">
+        <p class="contact-note">
           Demi kenyamanan dan menjaga privasi bersama, komunikasi lanjutan diarahkan melalui Email &amp; Instagram resmi di atas.
         </p>
       </section>
@@ -301,22 +985,22 @@
     </div>
 
     <!-- 5. Security & Ownership Footer -->
-    <footer class="bg-gray-50 border-t border-gray-200 px-5 py-4 text-[11px] text-gray-500 leading-relaxed">
-      <div class="flex items-center gap-1.5 font-bold text-emerald-800 mb-1">
-        <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+    <footer class="site-footer">
+      <div class="footer-badge">
+        <svg class="icon-sm" style="color: #059669;" fill="currentColor" viewBox="0 0 20 20">
           <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM13.707 8.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
         </svg>
         <span>Halaman Statis Aman &amp; Terverifikasi</span>
       </div>
       <p>
-        Halaman ini di-hosting menggunakan layanan <strong class="text-gray-700">GitHub Pages</strong> yang secara teknis hanya dapat merender kode HTML statis ringan (tanpa pelacak, tanpa akses data pribadi, dan tanpa skrip berbahaya). Halaman ini dikelola secara pribadi oleh mitra driver untuk keperluan apresiasi sukarela dan bukan merupakan tagihan resmi dari pihak aplikator.
+        Halaman ini di-hosting menggunakan layanan <strong>GitHub Pages</strong> yang secara teknis hanya dapat merender kode HTML statis ringan (tanpa pelacak, tanpa akses data pribadi, dan tanpa skrip berbahaya). Halaman ini dikelola secara pribadi oleh mitra driver untuk keperluan apresiasi sukarela dan bukan merupakan tagihan resmi dari pihak aplikator.
       </p>
     </footer>
 
   </main>
 
   <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-2.5 rounded-full text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
+  <div id="toast" role="status" aria-live="polite" class="toast-msg">
     Berhasil!
   </div>
 
@@ -330,15 +1014,13 @@
       activeTab = tabId;
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-[#1E3A8A]', 'text-white', 'shadow-sm', 'font-bold');
-        btn.classList.add('text-gray-600', 'font-semibold');
+        btn.classList.remove('active');
         btn.setAttribute('aria-selected', 'false');
       });
 
       const activeBtn = document.getElementById('btn-' + tabId);
       if (activeBtn) {
-        activeBtn.classList.remove('text-gray-600', 'font-semibold');
-        activeBtn.classList.add('bg-[#1E3A8A]', 'text-white', 'shadow-sm', 'font-bold');
+        activeBtn.classList.add('active');
         activeBtn.setAttribute('aria-selected', 'true');
       }
 
@@ -705,13 +1387,11 @@
     function showToast(message) {
       const toast = document.getElementById('toast');
       toast.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
+      toast.classList.add('show');
 
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
+        toast.classList.remove('show');
       }, 2600);
     }
 
@@ -726,4 +1406,3 @@
   </script>
 </body>
 </html>
-
