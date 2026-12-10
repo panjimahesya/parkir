@@ -1,621 +1,648 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Apresiasi Operasional &amp; Parkir Kurir — Koneksi Parts</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Apresiasi Sukarela Biaya Parkir Kurir — Koneksi Parts</title>
   <style>
+    :root {
+      --royal-blue: #1E3A8A;
+      --royal-blue-light: #2563EB;
+      --royal-blue-soft: #EFF6FF;
+      --warm-yellow: #F59E0B;
+      --warm-yellow-soft: #FEF3C7;
+      --warm-yellow-text: #92400E;
+      --bg-light-gray: #F3F4F6;
+      --card-white: #FFFFFF;
+      --text-dark: #1F2937;
+      --text-muted: #4B5563;
+      --border-gray: #E5E7EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-light-gray);
+      color: var(--text-dark);
+      line-height: 1.6;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card-white);
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(30, 58, 138, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--border-gray);
     }
-    .animate-fade-in {
-      animation: fadeIn 0.25s ease-out forwards;
+
+    /* Header Section */
+    .header {
+      background: linear-gradient(135deg, var(--royal-blue) 0%, var(--royal-blue-light) 100%);
+      color: #FFFFFF;
+      padding: 24px 20px 22px;
+      text-align: center;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FDE68A;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      font-size: 19.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .header p {
+      font-size: 13px;
+      color: #E0E7FF;
+    }
+
+    .content {
+      padding: 20px;
+    }
+
+    /* Target Nominal Pill */
+    .nominal-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--warm-yellow-soft);
+      border: 1px solid #FCD34D;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .nominal-banner .label {
+      font-size: 12.5px;
+      color: var(--warm-yellow-text);
+      font-weight: 700;
+    }
+
+    .nominal-banner .amount {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--royal-blue);
+      background: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+
+    /* Tabs Navigation */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: var(--bg-light-gray);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-gray);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--royal-blue);
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.25);
+    }
+
+    /* QR Display Area */
+    .qr-box {
+      background: #FFFFFF;
+      border: 2px solid var(--border-gray);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+      min-height: 275px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-panel {
+      display: none;
+      width: 100%;
+    }
+
+    .qr-panel.active {
+      display: block;
+    }
+
+    .qr-panel img, .qr-panel canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .qr-full-img {
+      max-height: 360px;
+      border: 1px solid var(--border-gray);
+    }
+
+    .qr-cropped-canvas {
+      width: 230px;
+      height: 230px;
+      border: 1px solid var(--border-gray);
+      padding: 8px;
+      background: #FFF;
+    }
+
+    /* Code View Panel */
+    .code-details {
+      text-align: left;
+      background: var(--bg-light-gray);
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+    }
+
+    .code-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-gray);
+    }
+
+    .code-row:last-child {
+      border-bottom: none;
+    }
+
+    .code-label {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .code-val {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    .copy-mini-btn {
+      background: var(--royal-blue-soft);
+      color: var(--royal-blue);
+      border: 1px solid var(--royal-blue-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Two Download Buttons */
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .btn-download-primary {
+      background-color: var(--warm-yellow);
+      color: #111827;
+      border: none;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-download-secondary {
+      background-color: var(--royal-blue-soft);
+      color: var(--royal-blue);
+      border: 1.5px solid var(--royal-blue-light);
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .helper-step {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    /* Education Section */
+    .edu-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 16px;
+      color: var(--royal-blue);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .edu-divider::before, .edu-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-gray);
+    }
+
+    .appreciation-card {
+      background-color: var(--royal-blue-soft);
+      border-left: 4px solid var(--royal-blue-light);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .appreciation-card h2 {
+      font-size: 14px;
+      color: var(--royal-blue);
+      margin-bottom: 4px;
+    }
+
+    .appreciation-card p {
+      font-size: 12.8px;
+      color: var(--text-dark);
+    }
+
+    .info-section {
+      background-color: var(--bg-light-gray);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-gray);
+    }
+
+    .info-block {
+      margin-bottom: 14px;
+    }
+
+    .info-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-bottom: 5px;
+    }
+
+    .edu-list {
+      padding-left: 18px;
+      font-size: 12.6px;
+      color: var(--text-muted);
+    }
+
+    .edu-list li {
+      margin-bottom: 6px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      color: var(--text-dark);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+    }
+
+    .tag span {
+      color: var(--royal-blue-light);
+    }
+
+    /* Contact Buttons */
+    .contact-section {
+      background: #FFFFFF;
+      border: 1px solid var(--border-gray);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .contact-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn-contact {
+      text-decoration: none;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 10px 8px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border-gray);
+      color: var(--text-dark);
+      background-color: var(--bg-light-gray);
+    }
+
+    /* Security Footer */
+    .footer-security {
+      border-top: 1px solid var(--border-gray);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background-color: #FAFAFA;
+      padding: 14px 20px;
+    }
+
+    .security-badge {
+      font-weight: 700;
+      color: #065F46;
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2937;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
     }
   </style>
 </head>
-<body class="bg-[#F3F4F6] text-gray-800 antialiased min-h-screen flex justify-center items-start p-3 sm:p-6">
+<body>
 
-  <!-- Main Card Container -->
-  <main class="w-full max-w-[480px] bg-white rounded-3xl shadow-xl shadow-blue-950/10 overflow-hidden border border-gray-200">
-    
-    <!-- 1. Direct Header Section -->
-    <header class="bg-gradient-to-br from-[#1E3A8A] via-[#1E40AF] to-[#2563EB] text-white px-6 pt-6 pb-6 text-center relative overflow-hidden">
-      <!-- Subtle decorative circles -->
-      <div class="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/5 pointer-events-none"></div>
-      <div class="absolute -bottom-12 -left-8 w-28 h-28 rounded-full bg-amber-400/10 pointer-events-none"></div>
-
-      <div class="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 text-amber-200 text-[11.5px] font-semibold px-3.5 py-1 rounded-full mb-3 tracking-wide">
-        <span>🅿️ Dukungan Operasional Kurir • 100% Sukarela</span>
-      </div>
-      <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug mb-2">
-        Apresiasi Sukarela Biaya Parkir Kurir
-      </h1>
-      <p class="text-xs sm:text-[13px] text-blue-100 leading-relaxed max-w-sm mx-auto mb-3.5">
-        Terima kasih untuk Anda pelanggan budiman yang begitu pengertian dan menghargai proses di lapangan. Jika berkenan berbagi pengganti biaya parkir saat pengambilan pesanan, dukungan tulus Anda sangat berarti bagi kami.
-      </p>
-
-      <!-- Target Nominal Pill directly in Header -->
-      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xs border border-white/20 px-3.5 py-1.5 rounded-xl text-xs">
-        <span class="text-blue-100 font-medium">Kisaran Sukarela:</span>
-        <span class="font-extrabold text-[#FDE68A] tracking-wide">Rp1.000 – Rp3.000</span>
-      </div>
-    </header>
-
-    <!-- Main Content Body -->
-    <div class="p-5 sm:p-6 space-y-6">
-
-      <!-- 2. Interactive 3-Tab QRIS Section -->
-      <section aria-label="Pembayaran QRIS Sukarela">
-        <div class="grid grid-cols-3 bg-[#F3F4F6] p-1 rounded-xl border border-gray-200 mb-3.5" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            id="btn-tab-qr"
-            onclick="switchTab('tab-qr')"
-            class="tab-btn py-2 px-2 text-xs font-bold rounded-lg transition-all duration-200 bg-[#1E3A8A] text-white shadow-sm cursor-pointer">
-            QR Saja
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            id="btn-tab-full"
-            onclick="switchTab('tab-full')"
-            class="tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all duration-200 text-gray-600 hover:text-gray-900 cursor-pointer">
-            Versi Penuh
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            id="btn-tab-code"
-            onclick="switchTab('tab-code')"
-            class="tab-btn py-2 px-2 text-xs font-semibold rounded-lg transition-all duration-200 text-gray-600 hover:text-gray-900 cursor-pointer">
-            Info &amp; Kode
-          </button>
-        </div>
-
-        <!-- QR Display Box -->
-        <div class="bg-white border-2 border-gray-200 rounded-2xl p-4 text-center min-h-[295px] flex flex-col items-center justify-center relative mb-3.5">
-          
-          <!-- Hidden image loader for production qris.png auto-crop -->
-          <img id="externalQrisImg" src="qris.png" alt="QRIS Koneksi Parts - Distributor" class="hidden" onload="handleExternalQrisLoad()" onerror="handleExternalQrisFallback()" />
-
-          <!-- TAB 1: QR Saja -->
-          <div id="tab-qr" class="qr-panel w-full animate-fade-in">
-            <div class="inline-block p-2.5 bg-white border border-gray-200 rounded-2xl shadow-xs">
-              <canvas id="qrOnlyCanvas" width="440" height="440" class="w-[215px] h-[215px] mx-auto block rounded-lg"></canvas>
-            </div>
-            <p class="text-[11.5px] font-medium text-gray-600 mt-3">
-              Fokus kode QR siap pindai (<span class="font-bold text-gray-800">KONEKSI PARTS - DISTRIBUTOR</span>)
-            </p>
-            <p id="cropStatusNote" class="text-[10.5px] text-blue-600 mt-1">
-              *Pratinjau QR otomatis (di GitHub akan memotong otomatis file qris.png Anda)
-            </p>
-          </div>
-
-          <!-- TAB 2: Versi Penuh -->
-          <div id="tab-full" class="qr-panel hidden w-full animate-fade-in">
-            <canvas id="fullPosterCanvas" width="600" height="840" class="w-full max-w-[285px] h-auto mx-auto block rounded-xl border border-gray-200 shadow-sm"></canvas>
-            <p class="text-[11px] text-gray-500 mt-2.5">
-              Tampilan standar nasional QRIS resmi merchant
-            </p>
-          </div>
-
-          <!-- TAB 3: Info & Kode -->
-          <div id="tab-code" class="qr-panel hidden w-full text-left animate-fade-in">
-            <div class="bg-[#F3F4F6] rounded-xl p-3.5 border border-gray-200 divide-y divide-gray-200 text-xs">
-              <div class="py-2.5 first:pt-0">
-                <div class="text-[11px] text-gray-500 mb-0.5">Nama Merchant QRIS</div>
-                <div class="font-bold text-gray-900 tracking-wide">KONEKSI PARTS - DISTRIBUTOR</div>
-              </div>
-              <div class="py-2.5 flex items-center justify-between gap-2">
-                <div>
-                  <div class="text-[11px] text-gray-500 mb-0.5">NMID</div>
-                  <div class="font-mono font-bold text-gray-900 text-[13px]" id="nmidValue">ID1026660372974</div>
-                </div>
-                <button
-                  type="button"
-                  onclick="copyText('ID1026660372974')"
-                  class="bg-[#EFF6FF] hover:bg-[#1E3A8A] text-[#1E3A8A] hover:text-white border border-[#2563EB] px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer shrink-0">
-                  Salin
-                </button>
-              </div>
-              <div class="py-2.5">
-                <div class="text-[11px] text-gray-500 mb-0.5">Kode Terminal / Dicetak Oleh</div>
-                <div class="font-mono font-bold text-gray-900">A01 / 93600918</div>
-              </div>
-              <div class="py-2.5 last:pb-0">
-                <div class="text-[11px] text-gray-500 mb-0.5">Dukungan Aplikasi Pembayaran</div>
-                <div class="font-semibold text-gray-800 leading-relaxed">
-                  GoPay, OVO, DANA, ShopeePay, LinkAja, BCA, Mandiri, BRI, BNI &amp; Seluruh Aplikasi Berlogo QRIS
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Dual Download CTA Buttons (Responsive 2-column on sm+, stacked on xs) -->
-        <div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <!-- Primary Button: Download QR Saja -->
-            <button
-              type="button"
-              onclick="downloadQrOnly()"
-              class="w-full bg-[#F59E0B] hover:bg-amber-600 active:scale-[0.99] text-gray-950 hover:text-white font-bold text-xs sm:text-[13px] py-3.5 px-4 rounded-2xl shadow-md shadow-amber-500/20 flex items-center justify-center gap-2 transition-all duration-150 cursor-pointer">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-              </svg>
-              <span>Unduh QR Saja</span>
-            </button>
-
-            <!-- Secondary Button: Download Versi Penuh -->
-            <button
-              type="button"
-              onclick="downloadFullQr()"
-              class="w-full bg-[#EFF6FF] hover:bg-[#1E3A8A] active:scale-[0.99] text-[#1E3A8A] hover:text-white border border-[#2563EB]/40 font-bold text-xs sm:text-[13px] py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 transition-all duration-150 cursor-pointer">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
-              </svg>
-              <span>Unduh Versi Penuh</span>
-            </button>
-          </div>
-
-          <p class="text-[11.5px] text-gray-500 text-center mt-2.5 leading-relaxed">
-            Cara cepat: Klik <strong class="text-gray-700">Unduh QR Saja</strong> &rarr; Buka E-Wallet/M-Banking &rarr; Pilih <strong class="text-gray-700">Scan QR</strong> &rarr; Ambil gambar dari <strong class="text-gray-700">Galeri</strong>.
-          </p>
-        </div>
-      </section>
-
-      <!-- 3. Educational & Transparency Section -->
-      <section aria-label="Informasi Lapangan & Alasan Biaya Parkir" class="space-y-4 pt-2 border-t border-gray-200/80">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1E3A8A]">
-            ℹ️ Informasi Lapangan &amp; Alasan Biaya Parkir
-          </h2>
-          <span class="text-[11px] font-semibold text-gray-400">Edukasi Layanan</span>
-        </div>
-
-        <!-- Detailed Field Reasons Card -->
-        <div class="bg-[#F3F4F6] rounded-2xl p-4 border border-gray-200/80 space-y-3.5">
-          <!-- Reason A: Security of Other Customers' Packages -->
-          <div>
-            <h3 class="text-xs sm:text-[13.5px] font-bold text-[#1E3A8A] mb-1 flex items-center gap-1.5">
-              <span>🛡️ Keamanan Paket Pelanggan Lain</span>
-            </h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
-              Kendaraan harus masuk ke area parkir yang terawasi karena di dalam tas pengiriman terdapat <strong class="text-gray-800 font-semibold">banyak paket milik pelanggan lainnya</strong> yang wajib dijaga agar tetap aman dari risiko kehilangan saat kurir mengambil pesanan.
-            </p>
-          </div>
-
-          <hr class="border-gray-200" />
-
-          <!-- Reason B: Mall / Enclosed Commercial Areas -->
-          <div>
-            <h3 class="text-xs sm:text-[13.5px] font-bold text-[#1E3A8A] mb-1 flex items-center gap-1.5">
-              <span>🏬 Lokasi Toko di Dalam Mall / Pertokoan Tertutup</span>
-            </h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
-              Banyak merchant berlokasi di dalam pusat perbelanjaan atau kawasan ruko tertutup yang mewajibkan kendaraan melewati gerbang parkir (baik parkir resmi maupun retribusi parkir setempat/tidak resmi).
-            </p>
-          </div>
-
-          <hr class="border-gray-200" />
-
-          <!-- Reason C: Not Covered by Seller -->
-          <div>
-            <h3 class="text-xs sm:text-[13.5px] font-bold text-[#1E3A8A] mb-1 flex items-center gap-1.5">
-              <span>🧾 Biaya Parkir Tidak Ditanggung Seller</span>
-            </h3>
-            <p class="text-xs text-gray-600 leading-relaxed">
-              Sebagian besar seller tidak menanggung atau membebankan biaya parkir pada harga produk maupun ongkir aplikasi, sehingga biaya parkir di titik pengambilan murni ditanggung mandiri oleh kurir di lapangan.
-            </p>
-          </div>
-
-          <hr class="border-gray-200" />
-
-          <!-- Paid Parking Locations Pills -->
-          <div>
-            <h3 class="text-xs sm:text-[13.5px] font-bold text-[#1E3A8A] mb-1 flex items-center gap-1.5">
-              <span>📍 Contoh Area Parkir Berbayar</span>
-            </h3>
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              <span class="bg-white border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs">
-                Kings Mall <span class="text-[#2563EB] font-bold">(Rp2.000)</span>
-              </span>
-              <span class="bg-white border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs">
-                Paskal Hyper Square <span class="text-[#2563EB] font-bold">(Rp3.000)</span>
-              </span>
-              <span class="bg-white border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs">
-                Pasar Cikapundung
-              </span>
-              <span class="bg-white border border-gray-300 text-gray-800 text-[11px] font-semibold px-2.5 py-1 rounded-lg shadow-2xs">
-                Area Mall / Ruko Lainnya
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Warm Non-Coercive Customer Praise Note -->
-        <div class="bg-[#FEF3C7] border-l-4 border-[#F59E0B] rounded-2xl p-3.5">
-          <h3 class="text-xs sm:text-[13px] font-bold text-[#92400E] mb-1 flex items-center gap-1.5">
-            <span>💛 Apresiasi Tanpa Paksaan</span>
-          </h3>
-          <p class="text-xs text-amber-950/90 leading-relaxed">
-            Halaman ini dibuat semata-mata sebagai sarana bagi pelanggan yang tulus ingin membantu meringankan biaya parkir. <strong class="font-bold text-[#92400E]">Tidak ada kewajiban sama sekali</strong>—senyum, doa, dan rating bintang 5 dari pelanggan sebaik Anda sudah menjadi kebahagiaan besar bagi kami.
-          </p>
-        </div>
-      </section>
-
-      <!-- 4. Safe Contact Driver Section (Email & Instagram only) -->
-      <section aria-label="Kontak Driver" class="pt-2 border-t border-gray-200/80 space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#1E3A8A]">
-            💬 Hubungi Mitra Driver
-          </h2>
-          <span class="text-[11px] font-semibold text-gray-400">Saluran Aman</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- Email Button -->
-          <a
-            href="mailto:panjimhs@gmail.com?subject=Apresiasi%20%2F%20Info%20Pengiriman%20Kurir"
-            class="w-full bg-white hover:bg-[#EFF6FF] active:scale-[0.99] text-[#1E3A8A] border border-gray-300 hover:border-[#2563EB] font-semibold text-xs py-3 px-3.5 rounded-2xl shadow-2xs flex items-center justify-center gap-2 transition-all duration-150">
-            <svg class="w-4 h-4 text-[#2563EB] shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            <span>Hubungi Driver via Email</span>
-          </a>
-
-          <!-- Instagram Button -->
-          <a
-            href="https://www.instagram.com/panji.mahesya"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="w-full bg-white hover:bg-amber-50/70 active:scale-[0.99] text-gray-800 hover:text-[#92400E] border border-gray-300 hover:border-[#F59E0B] font-semibold text-xs py-3 px-3.5 rounded-2xl shadow-2xs flex items-center justify-center gap-2 transition-all duration-150">
-            <svg class="w-4 h-4 text-pink-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <rect width="18" height="18" x="3" y="3" rx="5" ry="5" />
-              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
-              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-            </svg>
-            <span>Hubungi via Instagram</span>
-          </a>
-        </div>
-
-        <p class="text-[11px] text-gray-500 text-center leading-relaxed">
-          Demi kenyamanan dan menjaga privasi bersama, komunikasi lanjutan diarahkan melalui Email &amp; Instagram resmi di atas.
-        </p>
-      </section>
-
+  <div class="container">
+    <!-- Direct Header -->
+    <div class="header">
+      <div class="badge-top">🅿️ Apresiasi Sukarela Operasional Parkir</div>
+      <h1>Kontribusi Sukarela Biaya Parkir Kurir</h1>
+      <p>Halaman ini disediakan khusus bagi pelanggan yang berkenan membantu biaya parkir pengambilan pesanan secara tulus &amp; tidak memaksa.</p>
     </div>
 
-    <!-- 5. Security & Ownership Footer -->
-    <footer class="bg-gray-50 border-t border-gray-200 px-5 py-4 text-[11px] text-gray-500 leading-relaxed">
-      <div class="flex items-center gap-1.5 font-bold text-emerald-800 mb-1">
-        <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
-          <path fill-rule="evenodd" d="M10 1.944A11.954 11.954 0 012.166 5C2.056 5.649 2 6.319 2 7c0 5.225 3.34 9.67 8 11.317C14.66 16.67 18 12.225 18 7c0-.682-.057-1.35-.166-2.001A11.954 11.954 0 0110 1.944zM13.707 8.707a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-        </svg>
-        <span>Halaman Statis Aman &amp; Terverifikasi</span>
+    <div class="content">
+      <!-- Target Nominal Pill -->
+      <div class="nominal-banner">
+        <span class="label">🎯 Kisaran Apresiasi Parkir</span>
+        <span class="amount">Rp1.000 – Rp3.000</span>
       </div>
-      <p>
-        Halaman ini di-hosting menggunakan layanan <strong class="text-gray-700">GitHub Pages</strong> yang secara teknis hanya dapat merender kode HTML statis ringan (tanpa pelacak, tanpa akses data pribadi, dan tanpa skrip berbahaya). Halaman ini dikelola secara pribadi oleh mitra driver untuk keperluan apresiasi sukarela dan bukan merupakan tagihan resmi dari pihak aplikator.
+
+      <!-- Tabs Navigation -->
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTab('tab-qr', this)">QR Saja</button>
+        <button class="tab-btn" onclick="switchTab('tab-full', this)">Versi Penuh</button>
+        <button class="tab-btn" onclick="switchTab('tab-code', this)">Info &amp; Kode</button>
+      </div>
+
+      <!-- QR Display Area -->
+      <div class="qr-box">
+        <!-- Tab 1: Cropped QR Only -->
+        <div id="tab-qr" class="qr-panel active">
+          <canvas id="croppedCanvas" class="qr-cropped-canvas" width="400" height="400"></canvas>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 10px;">
+            Fokus kode QR siap pindai (KONEKSI PARTS - DISTRIBUTOR)
+          </p>
+        </div>
+
+        <!-- Tab 2: Full Official Poster -->
+        <div id="tab-full" class="qr-panel">
+          <img id="sourceQris" src="qris.png" alt="QRIS Koneksi Parts - Distributor" class="qr-full-img" onload="cropQrisImage()" />
+        </div>
+
+        <!-- Tab 3: Merchant & Code Info -->
+        <div id="tab-code" class="qr-panel">
+          <div class="code-details">
+            <div class="code-row">
+              <div>
+                <div class="code-label">Nama Merchant QRIS</div>
+                <div class="code-val">KONEKSI PARTS - DISTRIBUTOR</div>
+              </div>
+            </div>
+            <div class="code-row">
+              <div>
+                <div class="code-label">NMID</div>
+                <div class="code-val">ID1026660372974</div>
+              </div>
+              <button class="copy-mini-btn" onclick="copyText('ID1026660372974')">Salin</button>
+            </div>
+            <div class="code-row">
+              <div>
+                <div class="code-label">Kode Terminal / Dicetak Oleh</div>
+                <div class="code-val">A01 / 93600918</div>
+              </div>
+            </div>
+            <div class="code-row">
+              <div>
+                <div class="code-label">Dukungan Aplikasi</div>
+                <div class="code-val" style="font-family: inherit; font-size: 12px;">GoPay, OVO, DANA, ShopeePay, BCA, Mandiri, BRI &amp; Semua Bank</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Separate Download Buttons -->
+      <div class="download-grid">
+        <button class="btn-download-primary" onclick="downloadQrOnly()">
+          ⬇️ Unduh QR Saja
+        </button>
+        <button class="btn-download-secondary" onclick="downloadFullQr()">
+          🖼️ Unduh Versi Penuh
+        </button>
+      </div>
+      <p class="helper-step">
+        Klik <strong>Unduh QR Saja</strong> &rarr; Buka E-Wallet/M-Banking &rarr; Pilih <strong>Scan QR</strong> &rarr; Ambil dari <strong>Galeri</strong>.
       </p>
-    </footer>
 
-  </main>
+      <!-- Education Section -->
+      <div class="edu-divider">Informasi &amp; Edukasi Lapangan</div>
 
-  <!-- Toast Notification -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-4 py-2.5 rounded-full text-xs font-medium shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50 whitespace-nowrap">
-    Berhasil!
+      <div class="appreciation-card">
+        <h2>💛 Terima Kasih Pelanggan yang Budiman</h2>
+        <p>
+          Kami sangat mengapresiasi pelanggan hebat yang selalu memahami kondisi di lapangan. Dukungan kecil Anda membantu kelancaran pengantaran, namun <strong>sifatnya 100% sukarela</strong>—senyum dan rating bintang 5 Anda pun sudah sangat berarti bagi kami.
+        </p>
+      </div>
+
+      <div class="info-section">
+        <div class="info-block">
+          <div class="info-title">🛡️ Mengapa Biaya Parkir Sering Muncul di Lapangan?</div>
+          <ul class="edu-list">
+            <li><strong>Keamanan Paket Pelanggan Lain:</strong> Motor wajib diparkir di area yang terawasi (baik parkir resmi maupun non-resmi/juru parkir) karena di dalam tas terdapat banyak paket milik pelanggan lain yang harus dijaga keamanannya.</li>
+            <li><strong>Lokasi Toko di Dalam Gedung/Area Tertutup:</strong> Banyak tenant berada di dalam mal, ruko tertutup, atau kawasan niaga yang mewajibkan karcis masuk atau pungutan parkir meskipun kurir hanya singgah sebentar.</li>
+            <li><strong>Tidak Ditanggung oleh Seller:</strong> Sebagian besar merchant/seller tidak menanggung biaya parkir kurir, sehingga beban tersebut otomatis ditanggung mandiri oleh driver.</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <div class="info-title">📍 Contoh Titik Pengambilan dengan Tarif Parkir</div>
+          <div class="tag-list">
+            <div class="tag">Kings Mall <span>(Rp2.000)</span></div>
+            <div class="tag">Paskal Hyper Square <span>(Rp3.000)</span></div>
+            <div class="tag">Pasar Cikapundung</div>
+            <div class="tag">Area Pertokoan &amp; Ruko Lainnya</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Safe Contact Buttons -->
+      <div class="contact-section">
+        <div class="contact-title">Ada Pertanyaan atau Masukan untuk Driver?</div>
+        <div class="contact-grid">
+          <a href="mailto:panjimhs@gmail.com?subject=Apresiasi%20Layanan%20Pengantaran" class="btn-contact">
+            ✉️ Hubungi via Email
+          </a>
+          <a href="https://www.instagram.com/panji.mahesya" target="_blank" rel="noopener noreferrer" class="btn-contact">
+            📸 Hubungi via Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Security & Ownership Disclaimer -->
+    <div class="footer-security">
+      <div class="security-badge">✅ Halaman Statis Aman &amp; Terverifikasi</div>
+      <p>
+        Halaman ini di-hosting menggunakan <strong>GitHub Pages</strong> yang secara teknis hanya dapat menjalankan file HTML statis ringan (tanpa pelacak, tanpa akses data pribadi, dan bebas skrip berbahaya). Halaman ini dikelola secara pribadi oleh mitra driver dan bukan merupakan tagihan resmi dari pihak aplikator.
+      </p>
+    </div>
   </div>
 
+  <div id="toast" class="toast">Berhasil!</div>
+
   <script>
-    let activeTab = 'tab-qr';
-
-    /**
-     * Switch between the 3 tabs: QR Saja, Versi Penuh, Info & Kode
-     */
-    function switchTab(tabId) {
-      activeTab = tabId;
-
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('bg-[#1E3A8A]', 'text-white', 'shadow-sm', 'font-bold');
-        btn.classList.add('text-gray-600', 'font-semibold');
-        btn.setAttribute('aria-selected', 'false');
-      });
-
-      const activeBtn = document.getElementById('btn-' + tabId);
-      if (activeBtn) {
-        activeBtn.classList.remove('text-gray-600', 'font-semibold');
-        activeBtn.classList.add('bg-[#1E3A8A]', 'text-white', 'shadow-sm', 'font-bold');
-        activeBtn.setAttribute('aria-selected', 'true');
-      }
-
-      document.querySelectorAll('.qr-panel').forEach(panel => {
-        panel.classList.add('hidden');
-      });
-      const activePanel = document.getElementById(tabId);
-      if (activePanel) {
-        activePanel.classList.remove('hidden');
-      }
+    function switchTab(tabId, btnElement) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.qr-panel').forEach(panel => panel.classList.remove('active'));
+      btnElement.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
     }
 
-    /**
-     * Deterministic pseudo-random matrix generator for crisp fallback QR preview
-     */
-    function drawQrMatrix(ctx, x, y, size) {
-      const modules = 33;
-      const cell = size / modules;
+    function cropQrisImage() {
+      const img = document.getElementById('sourceQris');
+      const canvas = document.getElementById('croppedCanvas');
+      const ctx = canvas.getContext('2d');
+
+      if (!img.naturalWidth) return;
+
+      // Memotong kotak QR dari gambar asli qris.png
+      const sx = img.naturalWidth * 0.22;
+      const sy = img.naturalHeight * 0.335;
+      const sWidth = img.naturalWidth * 0.56;
+      const sHeight = img.naturalWidth * 0.56;
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(x, y, size, size);
-
-      let seed = 102666037;
-      function nextRand() {
-        seed = (seed * 1664525 + 1013904223) % 4294967296;
-        return seed / 4294967296;
-      }
-
-      function isFinderZone(r, c) {
-        if (r < 8 && c < 8) return true;
-        if (r < 8 && c >= modules - 8) return true;
-        if (r >= modules - 8 && c < 8) return true;
-        return false;
-      }
-
-      function isAlignmentZone(r, c) {
-        return (r >= modules - 9 && r <= modules - 5 && c >= modules - 9 && c <= modules - 5);
-      }
-
-      ctx.fillStyle = '#111827';
-
-      for (let r = 0; r < modules; r++) {
-        for (let c = 0; c < modules; c++) {
-          if (isFinderZone(r, c) || isAlignmentZone(r, c)) continue;
-          if (r === 6 || c === 6) {
-            if ((r + c) % 2 === 0) {
-              ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
-            }
-            continue;
-          }
-          if (nextRand() > 0.48) {
-            ctx.fillRect(x + c * cell, y + r * cell, Math.ceil(cell), Math.ceil(cell));
-          }
-        }
-      }
-
-      function drawFinder(startR, startC) {
-        const fx = x + startC * cell;
-        const fy = y + startR * cell;
-        ctx.fillStyle = '#111827';
-        ctx.fillRect(fx, fy, 7 * cell, 7 * cell);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(fx + cell, fy + cell, 5 * cell, 5 * cell);
-        ctx.fillStyle = '#111827';
-        ctx.fillRect(fx + 2 * cell, fy + 2 * cell, 3 * cell, 3 * cell);
-      }
-
-      drawFinder(0, 0);
-      drawFinder(0, modules - 7);
-      drawFinder(modules - 7, 0);
-
-      const ax = x + (modules - 9) * cell;
-      const ay = y + (modules - 9) * cell;
-      ctx.fillStyle = '#111827';
-      ctx.fillRect(ax, ay, 5 * cell, 5 * cell);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(ax + cell, ay + cell, 3 * cell, 3 * cell);
-      ctx.fillStyle = '#111827';
-      ctx.fillRect(ax + 2 * cell, ay + 2 * cell, cell, cell);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, sx, sy, sWidth, sHeight, 16, 16, canvas.width - 32, canvas.height - 32);
     }
 
-    /**
-     * Render fallback QR-only and Full QRIS Poster canvases when qris.png isn't present locally
-     */
-    function renderFallbackCanvases() {
-      const qrCanvas = document.getElementById('qrOnlyCanvas');
-      const qCtx = qrCanvas.getContext('2d');
-      qCtx.fillStyle = '#FFFFFF';
-      qCtx.fillRect(0, 0, 440, 440);
-      drawQrMatrix(qCtx, 30, 30, 380);
-
-      const fullCanvas = document.getElementById('fullPosterCanvas');
-      const fCtx = fullCanvas.getContext('2d');
-      const W = fullCanvas.width;
-      const H = fullCanvas.height;
-
-      fCtx.fillStyle = '#FFFFFF';
-      fCtx.fillRect(0, 0, W, H);
-
-      fCtx.strokeStyle = '#F3F4F6';
-      fCtx.lineWidth = 2;
-      for (let i = 0; i < W; i += 40) {
-        for (let j = 320; j < H; j += 40) {
-          fCtx.strokeRect(i + 6, j + 6, 28, 28);
-        }
-      }
-
-      fCtx.fillStyle = '#E11D48';
-      fCtx.beginPath();
-      fCtx.moveTo(0, 220);
-      fCtx.lineTo(135, 365);
-      fCtx.lineTo(0, 510);
-      fCtx.closePath();
-      fCtx.fill();
-
-      fCtx.beginPath();
-      fCtx.moveTo(W, 610);
-      fCtx.lineTo(W, H);
-      fCtx.lineTo(360, H);
-      fCtx.closePath();
-      fCtx.fill();
-
-      fCtx.fillStyle = '#111827';
-      fCtx.font = '900 32px Inter, sans-serif';
-      fCtx.textAlign = 'left';
-      fCtx.fillText('QRIS', 42, 74);
-
-      fCtx.font = '600 13px Inter, sans-serif';
-      fCtx.fillStyle = '#374151';
-      fCtx.fillText('QR Code Standar', 132, 60);
-      fCtx.fillText('Pembayaran Nasional', 132, 76);
-
-      fCtx.fillStyle = '#1E3A8A';
-      fCtx.font = '800 20px Inter, sans-serif';
-      fCtx.textAlign = 'right';
-      fCtx.fillText('GPN', W - 42, 76);
-
-      fCtx.textAlign = 'center';
-      fCtx.fillStyle = '#111827';
-      fCtx.font = '800 24px Inter, sans-serif';
-      fCtx.fillText('KONEKSI PARTS', W / 2, 138);
-      fCtx.fillText('- DISTRIBUTOR', W / 2, 168);
-
-      fCtx.font = '600 18px Inter, sans-serif';
-      fCtx.fillStyle = '#1F2937';
-      fCtx.fillText('NMID : ID1026660372974', W / 2, 206);
-      fCtx.fillText('A01', W / 2, 238);
-
-      fCtx.fillStyle = '#FFFFFF';
-      fCtx.fillRect(128, 258, 344, 344);
-      drawQrMatrix(fCtx, 140, 270, 320);
-
-      fCtx.fillStyle = '#1F2937';
-      fCtx.font = '700 17px Inter, sans-serif';
-      fCtx.fillText('SATU QRIS UNTUK SEMUA', W / 2, 642);
-
-      fCtx.font = '500 14px Inter, sans-serif';
-      fCtx.fillStyle = '#374151';
-      fCtx.fillText('Cek aplikasi penyelenggara', W / 2, 672);
-      fCtx.fillText('di: www.aspi-qris.id', W / 2, 692);
-
-      fCtx.textAlign = 'left';
-      fCtx.font = '500 13px Inter, sans-serif';
-      fCtx.fillStyle = '#374151';
-      fCtx.fillText('Dicetak Oleh : 93600918', 42, 782);
-      fCtx.fillText('Versi Cetak : 1.0.10.12.2026', 42, 804);
-    }
-
-    /**
-     * Auto-crop actual qris.png when hosted on GitHub Pages
-     */
-    function handleExternalQrisLoad() {
-      const img = document.getElementById('externalQrisImg');
-      if (!img || !img.naturalWidth) return;
-
-      const qrCanvas = document.getElementById('qrOnlyCanvas');
-      const qCtx = qrCanvas.getContext('2d');
-      const sx = img.naturalWidth * 0.21;
-      const sy = img.naturalHeight * 0.31;
-      const sSize = img.naturalWidth * 0.58;
-
-      qCtx.fillStyle = '#FFFFFF';
-      qCtx.fillRect(0, 0, qrCanvas.width, qrCanvas.height);
-      qCtx.drawImage(img, sx, sy, sSize, sSize, 20, 20, qrCanvas.width - 40, qrCanvas.height - 40);
-
-      const fullCanvas = document.getElementById('fullPosterCanvas');
-      fullCanvas.width = img.naturalWidth;
-      fullCanvas.height = img.naturalHeight;
-      const fCtx = fullCanvas.getContext('2d');
-      fCtx.drawImage(img, 0, 0);
-
-      const note = document.getElementById('cropStatusNote');
-      if (note) note.classList.add('hidden');
-    }
-
-    function handleExternalQrisFallback() {
-      renderFallbackCanvases();
-    }
-
-    /**
-     * Trigger download directly from a canvas element
-     */
-    function triggerCanvasDownload(canvasId, filename, successMsg) {
-      try {
-        const canvas = document.getElementById(canvasId);
-        const link = document.createElement('a');
-        link.download = filename;
-        link.href = canvas.toDataURL('image/png');
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-        showToast(successMsg);
-      } catch (err) {
-        showToast('Silakan tekan tahan pada gambar QR untuk menyimpan.');
-      }
-    }
-
-    /**
-     * Download cropped QR-only PNG
-     */
     function downloadQrOnly() {
-      triggerCanvasDownload(
-        'qrOnlyCanvas',
-        'QRIS-QR-Saja-KoneksiParts.png',
-        'Gambar QR Saja berhasil disimpan ke galeri!'
-      );
+      const canvas = document.getElementById('croppedCanvas');
+      const link = document.createElement('a');
+      link.download = 'QR-Saja-Parkir-KoneksiParts.png';
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Gambar QR Saja berhasil diunduh!');
     }
 
-    /**
-     * Download full poster QRIS PNG
-     */
     function downloadFullQr() {
-      triggerCanvasDownload(
-        'fullPosterCanvas',
-        'QRIS-Versi-Penuh-KoneksiParts.png',
-        'Gambar QRIS Versi Penuh berhasil disimpan!'
-      );
+      const img = document.getElementById('sourceQris');
+      const link = document.createElement('a');
+      link.download = 'QRIS-Full-KoneksiParts.png';
+      link.href = img.src;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Gambar QRIS Penuh berhasil diunduh!');
     }
 
-    /**
-     * Copy NMID text reliably
-     */
     function copyText(text) {
-      const tempInput = document.createElement('textarea');
-      tempInput.value = text;
-      tempInput.style.position = 'fixed';
-      tempInput.style.opacity = '0';
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
+      navigator.clipboard.writeText(text).then(() => {
         showToast('NMID ' + text + ' berhasil disalin!');
-      } catch (e) {
-        showToast('Gagal menyalin teks.');
-      }
-      document.body.removeChild(tempInput);
+      });
     }
 
-    /**
-     * Display floating toast feedback
-     */
-    let toastTimer = null;
-    function showToast(message) {
+    function showToast(msg) {
       const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.remove('opacity-0');
-      toast.classList.add('opacity-100');
-
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('opacity-100');
-        toast.classList.add('opacity-0');
-      }, 2600);
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderFallbackCanvases();
+    window.addEventListener('load', () => {
+      const img = document.getElementById('sourceQris');
+      if (img.complete) cropQrisImage();
     });
   </script>
 </body>
