@@ -423,16 +423,98 @@
       transform: scale(0.98);
     }
 
-    .helper-text {
-      font-size: 11.8px;
-      color: var(--text-subtle);
-      text-align: center;
-      margin-top: 10px;
-      line-height: 1.55;
+    /* Simple 3-Step Payment Flow */
+    .flow-box {
+      background-color: var(--royal-blue-soft);
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-top: 12px;
     }
 
-    .helper-text strong {
+    .flow-header {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--royal-blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .flow-step {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-gray);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .flow-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      background-color: var(--royal-blue);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flow-step-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.25;
+    }
+
+    .flow-step-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .flow-apps {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(37, 99, 235, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .flow-apps-label {
+      font-size: 10.8px;
+      font-weight: 700;
+      color: var(--royal-blue);
+    }
+
+    .flow-apps-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .app-chip {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(37, 99, 235, 0.28);
       color: var(--text-main);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
     }
 
     /* Sections Divider & Headings */
@@ -663,6 +745,119 @@
       color: #374151;
     }
 
+    /* Accordion / Hide-Unhide Interactive Styles */
+    .accordion-box {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-gray);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .accordion-box.is-open {
+      border-color: rgba(37, 99, 235, 0.4);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.06);
+    }
+
+    .accordion-sub {
+      background-color: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      background-color: #F8FAFC;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--royal-blue);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .accordion-sub .accordion-trigger {
+      min-height: 42px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      background-color: #FFFFFF;
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--royal-blue-soft);
+    }
+
+    .accordion-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.35;
+    }
+
+    .accordion-chevron {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--text-subtle);
+      transition: transform 0.22s ease;
+    }
+
+    .accordion-trigger[aria-expanded="true"] .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--royal-blue);
+    }
+
+    .accordion-panel {
+      padding: 14px;
+      border-top: 1px solid var(--border-gray);
+      background-color: #FFFFFF;
+    }
+
+    .accordion-sub .accordion-panel {
+      padding: 12px;
+      background-color: #FAFAFA;
+    }
+
+    .fyi-highlight {
+      background-color: var(--royal-blue-soft);
+      border-left: 3.5px solid var(--royal-blue-light);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.3px;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    .fyi-list-title {
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .fyi-list {
+      padding-left: 18px;
+      font-size: 12.2px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .fyi-list li strong {
+      color: var(--text-dark);
+    }
+
     /* Toast Notification */
     .toast-msg {
       position: fixed;
@@ -712,7 +907,7 @@
         Apresiasi Sukarela Biaya Parkir Kurir
       </h1>
       <p class="hero-subtitle">
-        Terima kasih untuk Anda pelanggan budiman yang begitu pengertian dan menghargai proses di lapangan. Jika berkenan berbagi pengganti biaya parkir saat pengambilan pesanan, dukungan tulus Anda sangat berarti bagi kami.
+        Selama ini, saya menggunakan skema <strong>subsidi silang</strong> untuk menutup biaya parkir di lapangan—saat ada pelanggan yang berkenan memberi tip, dana tersebut saya gunakan untuk membantu biaya parkir pesanan Anda maupun pelanggan lainnya. Halaman ini saya buat semata-mata sebagai sarana bagi Anda yang tulus ingin membantu. <strong>Saya tidak memaksa apalagi menagih</strong>; senyum, doa, dan rating bintang 5 dari pelanggan sebaik Anda sudah menjadi kebahagiaan besar bagi saya.
       </p>
 
       <!-- Target Nominal Pill directly in Header -->
@@ -840,9 +1035,40 @@
             </button>
           </div>
 
-          <p class="helper-text">
-            Cara cepat: Klik <strong>Unduh QR Saja</strong> &rarr; Buka E-Wallet/M-Banking &rarr; Pilih <strong>Scan QR</strong> &rarr; Ambil gambar dari <strong>Galeri</strong>.
-          </p>
+          <div class="flow-box" aria-label="Alur Pembayaran QRIS">
+            <div class="flow-header">
+              <span>⚡ Alur Pembayaran QRIS (3 Langkah Mudah)</span>
+            </div>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <span class="flow-badge">1</span>
+                <span class="flow-step-title">Unduh QR</span>
+                <span class="flow-step-desc">Klik tombol kuning di atas hingga tersimpan di galeri</span>
+              </div>
+              <div class="flow-step">
+                <span class="flow-badge">2</span>
+                <span class="flow-step-title">Buka Aplikasi</span>
+                <span class="flow-step-desc">Pilih menu <strong>Scan / Bayar QRIS</strong> lalu ambil gambar dari <strong>Galeri</strong></span>
+              </div>
+              <div class="flow-step">
+                <span class="flow-badge">3</span>
+                <span class="flow-step-title">Isi Nominal</span>
+                <span class="flow-step-desc">Cek nama <strong>KONEKSI PARTS</strong>, isi Rp1.000 – Rp3.000 &amp; konfirmasi</span>
+              </div>
+            </div>
+            <div class="flow-apps">
+              <span class="flow-apps-label">✅ Mendukung berbagai aplikasi pembayaran berlogo QRIS:</span>
+              <div class="flow-apps-list">
+                <span class="app-chip">ShopeePay</span>
+                <span class="app-chip">GoPay</span>
+                <span class="app-chip">DANA</span>
+                <span class="app-chip">OVO</span>
+                <span class="app-chip">SeaBank</span>
+                <span class="app-chip">BCA / Mandiri / BRI / BNI</span>
+                <span class="app-chip">Aplikasi Bank Komersial Lainnya</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -850,136 +1076,215 @@
       <section aria-label="Informasi Lapangan & Alasan Biaya Parkir" class="section-divider">
         <div class="section-header">
           <h2 class="section-title">
-            ℹ️ Informasi Lapangan &amp; Alasan Biaya Parkir
+            ℹ️ Informasi &amp; Transparansi Lapangan
           </h2>
-          <span class="section-tag">Edukasi Layanan</span>
+          <span class="section-tag">Ketuk untuk buka</span>
         </div>
 
-        <!-- Detailed Field Reasons Card -->
-        <div class="edu-card">
-          <!-- Reason A: Security of Other Customers' Packages -->
-          <div>
-            <h3 class="edu-item-title">
-              <span>🛡️ Keamanan Paket Pelanggan Lain</span>
-            </h3>
-            <p class="edu-item-desc">
-              Kendaraan harus masuk ke area parkir yang terawasi karena di dalam tas pengiriman terdapat <strong>banyak paket milik pelanggan lainnya</strong> yang wajib dijaga agar tetap aman dari risiko kehilangan saat kurir mengambil pesanan.
-            </p>
-          </div>
+        <!-- Accordion 1: Informasi Lapangan (Default: Hidden) -->
+        <div class="accordion-box" id="acc-box-lapangan">
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+            aria-controls="panel-lapangan"
+            onclick="toggleAccordion('panel-lapangan', this)">
+            <span class="accordion-trigger-left">
+              <span>🛡️ Informasi Lapangan &amp; Alasan Biaya Parkir</span>
+            </span>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
 
-          <hr class="edu-hr" />
+          <div id="panel-lapangan" class="accordion-panel hidden animate-fade-in">
+            <div class="edu-card" style="border: none; padding: 0; background: transparent;">
+              <!-- Reason A: Security of Other Customers' Packages -->
+              <div>
+                <h3 class="edu-item-title">
+                  <span>🛡️ Keamanan Paket Pelanggan Lain</span>
+                </h3>
+                <p class="edu-item-desc">
+                  Kendaraan harus masuk ke area parkir yang terawasi karena di dalam tas pengiriman terdapat <strong>banyak paket milik pelanggan lainnya</strong> yang wajib dijaga agar tetap aman dari risiko kehilangan saat kurir mengambil pesanan.
+                </p>
+              </div>
 
-          <!-- Reason B: Mall / Enclosed Commercial Areas -->
-          <div>
-            <h3 class="edu-item-title">
-              <span>🏬 Lokasi Toko di Dalam Mall / Pertokoan Tertutup</span>
-            </h3>
-            <p class="edu-item-desc">
-              Banyak merchant berlokasi di dalam pusat perbelanjaan atau kawasan ruko tertutup yang mewajibkan kendaraan melewati gerbang parkir (baik parkir resmi maupun retribusi parkir setempat/tidak resmi).
-            </p>
-          </div>
+              <hr class="edu-hr" />
 
-          <hr class="edu-hr" />
+              <!-- Reason B: Mall / Enclosed Commercial Areas -->
+              <div>
+                <h3 class="edu-item-title">
+                  <span>🏬 Lokasi Toko di Dalam Mall / Pertokoan Tertutup</span>
+                </h3>
+                <p class="edu-item-desc">
+                  Banyak merchant berlokasi di dalam pusat perbelanjaan atau kawasan ruko tertutup yang mewajibkan kendaraan melewati gerbang parkir (baik parkir resmi maupun retribusi parkir setempat/tidak resmi).
+                </p>
+              </div>
 
-          <!-- Reason C: Seller Parking Policy Examples -->
-          <div>
-            <h3 class="edu-item-title">
-              <span>🧾 Kebijakan Biaya Parkir di Sisi Seller</span>
-            </h3>
-            <p class="edu-item-desc">
-              Tidak semua merchant menanggung biaya parkir kurir pada harga produk maupun ongkir aplikasi, sehingga selisih atau seluruh biaya parkir di titik pengambilan ditanggung mandiri oleh kurir:
-            </p>
+              <hr class="edu-hr" />
 
-            <div class="seller-policy-list">
-              <div class="seller-policy-box">
-                <span class="seller-policy-label label-unpaid">• Contoh seller yang tidak menanggung parkir sepenuhnya (dibebankan ke pelanggan):</span>
-                <div class="pill-wrap">
-                  <span class="info-pill-soft">JETE Indonesia</span>
-                  <span class="info-pill-soft">Hero Supermarket</span>
-                  <span class="info-pill-soft">Sandisk Authorized Store</span>
+              <!-- Nested Accordion: Contoh Seller (Default: Hidden) -->
+              <div class="accordion-sub">
+                <button
+                  type="button"
+                  class="accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="panel-seller"
+                  onclick="toggleAccordion('panel-seller', this)">
+                  <span class="accordion-trigger-left">
+                    <span>🧾 Contoh Seller &amp; Kebijakan Biaya Parkir</span>
+                  </span>
+                  <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                <div id="panel-seller" class="accordion-panel hidden animate-fade-in">
+                  <p class="edu-item-desc" style="margin-bottom: 8px;">
+                    Tidak semua merchant menanggung biaya parkir kurir pada harga produk maupun ongkir aplikasi, sehingga selisih atau seluruh biaya parkir di titik pengambilan ditanggung mandiri oleh kurir:
+                  </p>
+
+                  <div class="seller-policy-list">
+                    <div class="seller-policy-box">
+                      <span class="seller-policy-label label-unpaid">• Contoh seller yang tidak menanggung parkir sepenuhnya (dibebankan ke pelanggan):</span>
+                      <div class="pill-wrap">
+                        <span class="info-pill-soft">JETE Indonesia</span>
+                        <span class="info-pill-soft">Hero Supermarket</span>
+                        <span class="info-pill-soft">Sandisk Authorized Store</span>
+                      </div>
+                    </div>
+
+                    <div class="seller-policy-box">
+                      <span class="seller-policy-label label-partial">• Contoh seller yang menanggung biaya parkir sebagian saja:</span>
+                      <div class="pill-wrap">
+                        <span class="info-pill-soft">Solaria</span>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="seller-policy-box">
-                <span class="seller-policy-label label-partial">• Contoh seller yang menanggung biaya parkir sebagian saja:</span>
-                <div class="pill-wrap">
-                  <span class="info-pill-soft">Solaria</span>
+              <!-- Nested Accordion: Contoh Area Parkir (Default: Hidden) -->
+              <div class="accordion-sub">
+                <button
+                  type="button"
+                  class="accordion-trigger"
+                  aria-expanded="false"
+                  aria-controls="panel-area-parkir"
+                  onclick="toggleAccordion('panel-area-parkir', this)">
+                  <span class="accordion-trigger-left">
+                    <span>📍 Contoh Area Parkir Berbayar</span>
+                  </span>
+                  <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                <div id="panel-area-parkir" class="accordion-panel hidden animate-fade-in">
+                  <div class="pill-wrap" style="margin-top: 0;">
+                    <span class="info-pill">
+                      Kings Mall <span class="pill-price">(Rp2.000)</span>
+                    </span>
+                    <span class="info-pill">
+                      Paskal Hyper Square <span class="pill-price">(Rp3.000)</span>
+                    </span>
+                    <span class="info-pill">
+                      Pasar Cikapundung
+                    </span>
+                    <span class="info-pill">
+                      Area Mall / Ruko Lainnya
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-
-          <hr class="edu-hr" />
-
-          <!-- Paid Parking Locations Pills -->
-          <div>
-            <h3 class="edu-item-title">
-              <span>📍 Contoh Area Parkir Berbayar</span>
-            </h3>
-            <div class="pill-wrap">
-              <span class="info-pill">
-                Kings Mall <span class="pill-price">(Rp2.000)</span>
-              </span>
-              <span class="info-pill">
-                Paskal Hyper Square <span class="pill-price">(Rp3.000)</span>
-              </span>
-              <span class="info-pill">
-                Pasar Cikapundung
-              </span>
-              <span class="info-pill">
-                Area Mall / Ruko Lainnya
-              </span>
-            </div>
-          </div>
         </div>
 
-        <!-- Warm Non-Coercive Customer Praise Note -->
-        <div class="warm-note">
-          <h3 class="warm-note-title">
-            <span>💛 Apresiasi Tanpa Paksaan</span>
-          </h3>
-          <p class="warm-note-text">
-            Halaman ini dibuat semata-mata sebagai sarana bagi pelanggan yang tulus ingin membantu meringankan biaya parkir. <strong>Tidak ada kewajiban sama sekali</strong>—senyum, doa, dan rating bintang 5 dari pelanggan sebaik Anda sudah menjadi kebahagiaan besar bagi kami.
-          </p>
+        <!-- Accordion 2: FYI Rincian Biaya Operasional (Default: Hidden) -->
+        <div class="accordion-box" id="acc-box-fyi">
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+            aria-controls="panel-fyi"
+            onclick="toggleAccordion('panel-fyi', this)">
+            <span class="accordion-trigger-left">
+              <span>📌 FYI: Rincian Biaya yang Belum Ditanggung</span>
+            </span>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div id="panel-fyi" class="accordion-panel hidden animate-fade-in">
+            <div class="fyi-highlight">
+              Biaya yang diberikan selama ini hanyalah biaya per kilometer (<em>up to</em> / minimal <strong>Rp1.000 / kilometer</strong>).
+            </div>
+
+            <div class="fyi-list-title">
+              Biaya operasional yang belum ditanggung pihak Shopee maupun pelanggan:
+            </div>
+            <ul class="fyi-list">
+              <li><strong>Biaya Parkir</strong> (resmi maupun retribusi parkir di titik pengambilan).</li>
+              <li><strong>Biaya Handling Barang</strong> (penanganan barang berukuran besar maupun barang tanpa <em>packing</em> anti air hujan).</li>
+              <li><strong>Biaya Waktu Menuju Area Toko</strong> (waktu berjalan kaki jauh dari parkiran dan naik-turun lantai gedung/mall).</li>
+              <li><strong>Biaya Waktu Jalanan Macet</strong> (kepadatan lalu lintas di jam sibuk).</li>
+              <li><strong>Biaya Waktu Tunggu Antrian</strong> (menunggu pesanan disiapkan di kasir/gerai merchant).</li>
+              <li><strong>Biaya Waktu Tunggu &amp; Menghubungi Customer</strong> (kendala salah titik peta, alamat rumah tidak jelas, maupun customer sulit dihubungi/tidak merespons).</li>
+              <li><strong>Biaya Kirim Ulang</strong> (pengantaran ulang setelah customer tidak merespons lebih dari 30 menit).</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <!-- 4. Safe Contact Driver Section (Email & Instagram only) -->
+      <!-- 4. Safe Contact Driver Section (Default: Hidden) -->
       <section aria-label="Kontak Driver" class="section-divider">
-        <div class="section-header">
-          <h2 class="section-title">
-            💬 Hubungi Mitra Driver
-          </h2>
-          <span class="section-tag">Saluran Aman</span>
-        </div>
-
-        <div class="btn-grid">
-          <a
-            href="mailto:panjimhs@gmail.com?subject=Apresiasi%20%2F%20Info%20Pengiriman%20Kurir"
-            class="contact-btn contact-email">
-            <svg class="icon-sm" style="color: #2563EB;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        <div class="accordion-box" id="acc-box-kontak">
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="false"
+            aria-controls="panel-kontak"
+            onclick="toggleAccordion('panel-kontak', this)">
+            <span class="accordion-trigger-left">
+              <span>💬 Hubungi Mitra Driver Ini</span>
+            </span>
+            <svg class="accordion-chevron" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
-            <span>Hubungi Driver via Email</span>
-          </a>
+          </button>
 
-          <a
-            href="https://www.instagram.com/panji.mahesya"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="contact-btn contact-ig">
-            <svg class="icon-sm" style="color: #DB2777;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <rect width="18" height="18" x="3" y="3" rx="5" ry="5" />
-              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
-              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-            </svg>
-            <span>Hubungi via Instagram</span>
-          </a>
+          <div id="panel-kontak" class="accordion-panel hidden animate-fade-in">
+            <div class="btn-grid" style="margin-bottom: 10px;">
+              <a
+                href="mailto:panjimhs@gmail.com?subject=Apresiasi%20%2F%20Info%20Pengiriman%20Kurir"
+                class="contact-btn contact-email">
+                <svg class="icon-sm" style="color: #2563EB;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Hubungi Driver via Email</span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/panji.mahesya"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-btn contact-ig">
+                <svg class="icon-sm" style="color: #DB2777;" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <rect width="18" height="18" x="3" y="3" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>Hubungi via Instagram</span>
+              </a>
+            </div>
+
+            <p class="contact-note">
+              Demi kenyamanan dan menjaga privasi bersama, komunikasi lanjutan diarahkan melalui Email &amp; Instagram resmi di atas.
+            </p>
+          </div>
         </div>
-
-        <p class="contact-note">
-          Demi kenyamanan dan menjaga privasi bersama, komunikasi lanjutan diarahkan melalui Email &amp; Instagram resmi di atas.
-        </p>
       </section>
 
     </div>
@@ -1006,6 +1311,25 @@
 
   <script>
     let activeTab = 'tab-qr';
+
+    /**
+     * Toggle collapsible accordion panels (default: hidden)
+     */
+    function toggleAccordion(panelId, btnElement) {
+      const panel = document.getElementById(panelId);
+      if (!panel || !btnElement) return;
+
+      const isCurrentlyOpen = btnElement.getAttribute('aria-expanded') === 'true';
+      const nextState = !isCurrentlyOpen;
+
+      btnElement.setAttribute('aria-expanded', String(nextState));
+      panel.classList.toggle('hidden', !nextState);
+
+      const parentBox = btnElement.closest('.accordion-box');
+      if (parentBox) {
+        parentBox.classList.toggle('is-open', nextState);
+      }
+    }
 
     /**
      * Switch between the 3 tabs: QR Saja, Versi Penuh, Info & Kode
