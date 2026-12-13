@@ -26,7 +26,7 @@ aside[hidden]{display:none}.top{padding:10px;display:flex;gap:6px}input[type=sea
 dialog{width:min(420px,92vw);max-height:80vh;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:12px}
 </style></head><body>
 <header>
-<h1>Peta Seller<small id="upd"></small></h1>
+<h1>Peta Seller<small id="upd"></small><small id="tot"></small></h1>
 <button class="main" id="bCari">Cari toko</button>
 <button id="bNo"></button>
 <label class="btn">Muat CSV<input type="file" id="file" accept=".csv" hidden></label>
@@ -74,10 +74,10 @@ function build(rows){
     }
     same.push(s);byName.set(k,same);shops.push(s);
   }
-  // satu tanda: semua anggota berjarak < 30 m satu sama lain
+  // satu tanda: toko dalam radius 10 m dari toko pertama di kelompok
   groups=[];
   for(const s of shops.filter(s=>s.ll)){
-    let g=groups.find(g=>g.items.every(o=>map.distance(s.ll,o.ll)<30));
+    let g=groups.find(g=>map.distance(s.ll,g.items[0].ll)<=10);
     if(!g)groups.push(g={items:[]});
     g.items.push(s);s.g=g;
   }
@@ -92,6 +92,7 @@ function build(rows){
   $('bNo').textContent='Tanpa koordinat ('+none.length+')';
   const last=rows.map(r=>(r.Tanggal||'').trim()).filter(Boolean).sort().pop();
   $('upd').textContent='Diperbarui '+(last?new Date(last+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'-');
+  $('tot').textContent='Total data: '+rows.length+', nama toko unik: '+new Set(shops.map(s=>norm(s.nama))).size;
   picked=null;map.closePopup();draw();search();
 }
 function card(s){
